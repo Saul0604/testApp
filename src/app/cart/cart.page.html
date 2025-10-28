@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Carrito de Compras</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Carrito</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="cart-container">
+    <div *ngIf="cartItems.length === 0" class="empty-cart">
+      <ion-icon name="cart-outline" size="large"></ion-icon>
+      <h2>Tu carrito está vacío</h2>
+      <p>Agrega algunos productos para comenzar</p>
+      <ion-button (click)="goToProducts()">
+        Ver Productos
+      </ion-button>
+    </div>
+
+    <div *ngIf="cartItems.length > 0">
+      <ion-list>
+        <ion-item *ngFor="let item of cartItems">
+          <ion-thumbnail slot="start">
+            <img [src]="item.image" [alt]="item.name" />
+          </ion-thumbnail>
+          <ion-label>
+            <h2>{{item.name}}</h2>
+            <p>{{item.price | currency}}</p>
+          </ion-label>
+          <div class="quantity-controls">
+            <ion-button size="small" (click)="decreaseQuantity(item)">
+              <ion-icon name="remove-outline"></ion-icon>
+            </ion-button>
+            <span class="quantity">{{item.quantity}}</span>
+            <ion-button size="small" (click)="increaseQuantity(item)">
+              <ion-icon name="add-outline"></ion-icon>
+            </ion-button>
+          </div>
+          <ion-button slot="end" fill="clear" color="danger" (click)="removeFromCart(item)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+
+      <ion-card class="total-card">
+        <ion-card-header>
+          <ion-card-title>Resumen del Pedido</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span>{{total | currency}}</span>
+          </div>
+          <div class="total-row">
+            <span>Envío:</span>
+            <span>Gratis</span>
+          </div>
+          <div class="total-row total-final">
+            <strong>Total:</strong>
+            <strong>{{total | currency}}</strong>
+          </div>
+          <ion-button expand="block" color="success" (click)="checkout()">
+            Proceder al Pago
+          </ion-button>
+          <ion-button expand="block" fill="clear" color="danger" (click)="clearCart()">
+            Vaciar Carrito
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

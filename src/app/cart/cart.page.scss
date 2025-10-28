@@ -1,0 +1,74 @@
+.cart-container {
+  padding: 16px;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+
+  ion-icon {
+    font-size: 100px;
+    color: #ccc;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #999;
+    margin-bottom: 30px;
+  }
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+ion-thumbnail {
+  width: 80px;
+  height: 80px;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 10px;
+
+  .quantity {
+    min-width: 30px;
+    text-align: center;
+    font-weight: bold;
+  }
+}
+
+.total-card {
+  margin-top: 20px;
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 16px;
+
+    &.total-final {
+      font-size: 20px;
+      color: var(--ion-color-primary);
+      padding-top: 10px;
+      border-top: 2px solid #eee;
+      margin-top: 10px;
+    }
+  }
+
+  ion-button {
+    margin-top: 16px;
+  }
+}
